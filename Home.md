@@ -67,3 +67,57 @@
     Time:        0.785 s, estimated 1 s
     Ran all test suites. PASS  ./test.js
  
+## Ast Example
+
+    const util = require('util');
+    const parser = require('./cparser');
+    var code = "#include <stdlib.h>\n"+
+	"#include <stdio.h>\n"+
+	"int main(){\n"+
+	"\tprint(\"Hello World\");\n"+
+	"\treturn ;\n"+
+	"}";
+    var statements = parser.parse(code,"main.c");
+    console.log(util.inspect(statements, { showHidden: false, depth: null, colors: true }));
+
+### AST Output
+	[
+	  {
+		type: 'PreProcessorExpression',
+		pos: undefined,
+		typedef: { type: 'include', pathStyle: 'includeRelative', path: 'stdlib.h' }
+	  },
+	  {
+		type: 'PreProcessorExpression',
+		pos: undefined,
+		typedef: { type: 'include', pathStyle: 'includeRelative', path: 'stdio.h' }
+	  },
+	  {
+		type: 'FunctionDefinition',
+		defType: { type: 'Type', modifier: [], pos: 39, name: 'int' },
+		name: 'main',
+		pos: 39,
+		arguments: [],
+		body: [
+		  {
+			type: 'ExpressionStatement',
+			expression: {
+			  type: 'CallExpression',
+			  base: { type: 'Identifier', value: 'print' },
+			  arguments: [
+				{
+				  type: 'Literal',
+				  literalType: 'String',
+				  value: 'Hello World',
+				  pos: 58
+				}
+			  ],
+			  pos: 52
+			},
+			pos: 52
+		  },
+		  { type: 'ReturnStatement', value: undefined, pos: 75 }
+		]
+	  }
+	]
+    
